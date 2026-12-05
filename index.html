@@ -116,6 +116,27 @@ tr.nextrow td{background:var(--surface-2);font-weight:600}
   dialog{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:14px 14px 0 0}
   .dlg-b{padding:12px}
 }
+/* app lock */
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#lock[hidden]{display:none}
+body.locked header, body.locked main{visibility:hidden}
+.lockbox{width:min(320px,94vw);text-align:center}
+.lockbox h2{margin:8px 0 4px;font-size:19px}
+.lockicon{font-size:34px}
+.dots{display:flex;gap:14px;justify-content:center;margin:20px 0 6px;height:16px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--text-2)}
+.dots i.on{background:var(--text);border-color:var(--text)}
+#lockMsg{min-height:20px;margin-bottom:10px;font-size:13px}
+#lockMsg.err{color:var(--bad);font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{font:inherit;font-size:24px;height:62px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pad button:active{background:var(--surface-2)}
+.pad button.fn{font-size:15px;color:var(--text-2)}
+.pad button:disabled{opacity:.35}
+.lockfoot{display:flex;justify-content:center;gap:16px;margin-top:16px;min-height:24px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#lockNowBtn{display:none}
 </style>
 </head>
 <body>
@@ -131,15 +152,27 @@ tr.nextrow td{background:var(--surface-2);font-weight:600}
       <button data-tab="budget">Budget</button>
       <button data-tab="goals">Goals</button>
       <button data-tab="accounts">Accounts</button>
-      <button data-tab="settings">Backup</button>
+      <button data-tab="settings">Settings</button>
     </nav>
     <span class="spacer"></span>
+    <button class="btn" id="lockNowBtn" title="Lock now" onclick="lockApp(false)">🔒 Lock</button>
     <button class="btn primary" id="installBtn">Install app</button>
     <label style="flex-direction:row;align-items:center;gap:6px">Month <input type="month" id="month"></label>
   </div>
 </header>
 <main id="app"></main>
 <div id="tip" hidden></div>
+<div id="lock" hidden>
+  <div class="lockbox" id="lockBox">
+    <div class="lockicon">🔒</div>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <div class="small muted">My Money</div>
+    <div class="dots" id="dots"></div>
+    <div id="lockMsg"></div>
+    <div class="pad" id="pad"></div>
+    <div class="lockfoot"><button class="link" id="lockCancel">Cancel</button><button class="link" id="lockForgot">Forgot PIN?</button></div>
+  </div>
+</div>
 <dialog id="dlg"><div class="dlg-h"><b id="dlgTitle"></b><button class="btn" onclick="dlg.close()">Close</button></div><div class="dlg-b" id="dlgBody"></div></dialog>
 
 <script>
@@ -635,7 +668,9 @@ function accounts(){
 
 function settings(){
   return `
-  <h2>Backup &amp; data</h2>
+  <h2>Settings</h2>
+  ${lockCard()}
+  <h2 style="margin-top:18px">Backup &amp; data</h2>
   <div class="card"><p style="margin-top:0">Your data lives only on this device, inside this app/browser (nothing is uploaded anywhere). Clearing browser data will erase it, so download a backup now and then.</p>
   <div class="row">
     <button class="btn primary" onclick="exportJSON()">Download backup (.json)</button>
@@ -803,6 +838,169 @@ const tip = document.getElementById('tip');
 document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if(!t){ tip.hidden = true; return; } tip.innerHTML = t.dataset.tip; tip.hidden = false; });
 document.addEventListener('mousemove', e => { if(!tip.hidden){ tip.style.left = Math.max(8, Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8))+'px'; tip.style.top = (e.clientY+14)+'px'; } });
 render();
+
+/* ---------- app lock (PIN + fingerprint in the Android app) ---------- */
+const LOCK_KEY = 'mymoney.lock';   // kept apart from your data, so backups never contain it
+let LK = (() => { try { return JSON.parse(localStorage.getItem(LOCK_KEY)) || {}; } catch(e) { return {}; } })();
+function saveLock(){ try{ localStorage.setItem(LOCK_KEY, JSON.stringify(LK)); }catch(e){} }
+const isAndroidApp = () => !!(window.Android && Android.saveFile);
+const bioAvailable = () => { try { return !!(window.Android && Android.biometricAvailable && Android.biometricAvailable()); } catch(e) { return false; } };
+function sha256(ascii){
+  const rot = (v,a) => (v>>>a) | (v<<(32-a)), maxWord = 2**32;
+  const words = [], bitLen = ascii.length*8;
+  let hash = [], k = [], n = 0; const comp = {};
+  for(let c=2; n<64; c++){ if(!comp[c]){ for(let i=0;i<313;i+=c) comp[i]=c; hash[n]=(c**.5*maxWord)|0; k[n++]=(c**(1/3)*maxWord)|0; } }
+  hash = hash.slice(0,8);
+  ascii += '\x80'; while(ascii.length%64 - 56) ascii += '\x00';
+  for(let i=0;i<ascii.length;i++){ words[i>>2] |= ascii.charCodeAt(i) << ((3-i)%4)*8; }
+  words[words.length] = (bitLen/maxWord)|0; words[words.length] = bitLen;
+  for(let j=0; j<words.length;){
+    const w = words.slice(j, j+=16), old = hash; hash = hash.slice(0,8);
+    for(let i=0;i<64;i++){
+      const w15 = w[i-15], w2 = w[i-2], a = hash[0], e = hash[4];
+      const t1 = hash[7] + (rot(e,6)^rot(e,11)^rot(e,25)) + ((e&hash[5])^((~e)&hash[6])) + k[i]
+        + (w[i] = i<16 ? w[i] : (w[i-16] + (rot(w15,7)^rot(w15,18)^(w15>>>3)) + w[i-7] + (rot(w2,17)^rot(w2,19)^(w2>>>10)))|0);
+      const t2 = (rot(a,2)^rot(a,13)^rot(a,22)) + ((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash = [(t1+t2)|0].concat(hash); hash[4] = (hash[4]+t1)|0;
+    }
+    for(let i=0;i<8;i++) hash[i] = (hash[i]+old[i])|0;
+  }
+  let out = ''; for(let i=0;i<8;i++) for(let j=3;j+1;j--){ const b=(hash[i]>>(j*8))&255; out += (b<16?'0':'') + b.toString(16); }
+  return out;
+}
+function hashPin(pin, salt){ let h = salt; for(let i=0;i<3000;i++) h = sha256(h + ':' + pin); return h; }
+function randHex(){ const a = new Uint8Array(16); (window.crypto||{}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_,i)=>a[i]=Math.random()*256); return Array.from(a, b=>b.toString(16).padStart(2,'0')).join(''); }
+
+const lockEl = document.getElementById('lock');
+let pinBuf = '', pinCtx = null, hiddenAt = 0, bioBusy = false, lockTimer = null;
+const isLocked = () => !lockEl.hidden;
+const waitLeft = () => Math.max(0, Math.ceil(((LK.until||0) - Date.now())/1000));
+
+function showPin(ctx){
+  pinCtx = ctx; pinBuf = '';
+  if(dlg.open) dlg.close();
+  document.getElementById('tip').hidden = true;
+  lockEl.hidden = false; document.body.classList.add('locked');
+  drawPin();
+}
+function hidePin(){ lockEl.hidden = true; document.body.classList.remove('locked'); pinCtx = null; clearInterval(lockTimer); }
+function drawPin(){
+  if(!pinCtx) return;
+  const wait = waitLeft();
+  document.getElementById('lockTitle').textContent = pinCtx.title;
+  const len = pinCtx.len || Math.max(4, pinBuf.length);
+  document.getElementById('dots').innerHTML = Array.from({length: pinCtx.len ? len : Math.min(6, Math.max(4, pinBuf.length))}, (_,i)=>`<i class="${i<pinBuf.length?'on':''}"></i>`).join('');
+  const m = document.getElementById('lockMsg');
+  m.textContent = wait ? `Too many wrong tries. Try again in ${wait}s.` : (pinCtx.msg || pinCtx.hint || '');
+  m.className = (wait || pinCtx.err) ? 'err' : 'muted';
+  const bio = pinCtx.unlock && LK.bio && bioAvailable();
+  const left = bio ? `<button class="fn" data-k="bio" title="Use fingerprint">👆 Finger</button>` : (pinCtx.len ? '<span></span>' : `<button class="fn" data-k="ok">OK ✓</button>`);
+  document.getElementById('pad').innerHTML = [1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}" ${wait?'disabled':''}>${d}</button>`).join('')
+    + left + `<button data-k="0" ${wait?'disabled':''}>0</button><button class="fn" data-k="del" title="Delete">⌫</button>`;
+  document.getElementById('lockCancel').hidden = !pinCtx.cancel;
+  document.getElementById('lockForgot').hidden = !pinCtx.unlock;
+  clearInterval(lockTimer); if(wait) lockTimer = setInterval(drawPin, 1000);
+}
+function pinKey(k){
+  if(!pinCtx) return;
+  if(k === 'bio'){ startBio(); return; }
+  if(waitLeft()) return;
+  pinCtx.err = false; pinCtx.msg = '';
+  if(k === 'del') pinBuf = pinBuf.slice(0,-1);
+  else if(k === 'ok') return submitPin();
+  else if(/^\d$/.test(k) && pinBuf.length < 6){ pinBuf += k; if(pinCtx.len && pinBuf.length === pinCtx.len){ drawPin(); return setTimeout(submitPin, 120); } }
+  drawPin();
+}
+function submitPin(){
+  if(!pinCtx) return;
+  const p = pinBuf; pinBuf = '';
+  if(!pinCtx.len && p.length < 4){ pinCtx.msg = 'Use 4 to 6 digits.'; pinCtx.err = true; return drawPin(); }
+  pinCtx.onDone(p);
+}
+function pinError(msg){
+  if(!pinCtx) return;
+  pinCtx.msg = msg; pinCtx.err = true; pinBuf = '';
+  const box = document.getElementById('lockBox'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+  drawPin();
+}
+function checkPin(p){
+  if(hashPin(p, LK.salt) === LK.hash){ LK.fails = 0; LK.until = 0; saveLock(); return true; }
+  LK.fails = (LK.fails||0) + 1;
+  if(LK.fails >= 5) LK.until = Date.now() + 30000 * 2 ** Math.min(LK.fails-5, 5);   // 30s, 1m, 2m … up to 16m
+  saveLock(); return false;
+}
+document.getElementById('pad').addEventListener('click', e => { const b = e.target.closest('button'); if(b && !b.disabled) pinKey(b.dataset.k); });
+document.getElementById('lockCancel').onclick = () => { hidePin(); render(); };
+document.getElementById('lockForgot').onclick = () => {
+  if(!confirm('Forgot your PIN?\n\nThe PIN cannot be recovered. The only way back in is to ERASE ALL your data on this device and start fresh. You can then restore a backup file if you have one.\n\nErase everything?')) return;
+  if(!confirm('Are you sure? Loans, bills, entries, goals and accounts on this device will be deleted. This cannot be undone.')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  LK = {}; saveLock(); S = blank(); hidePin(); applySecure(); render();
+};
+document.addEventListener('keydown', e => {
+  if(!isLocked()) return;
+  if(/^\d$/.test(e.key)) pinKey(e.key);
+  else if(e.key === 'Backspace') pinKey('del');
+  else if(e.key === 'Enter') pinKey('ok');
+  else if(e.key === 'Escape' && pinCtx && pinCtx.cancel){ hidePin(); render(); }
+  else return;
+  e.preventDefault();
+});
+
+function lockApp(askBio){
+  if(!LK.hash) return;
+  showPin({title:'Enter your PIN', len:LK.len, unlock:true, onDone: p => {
+    if(checkPin(p)){ hidePin(); render(); } else pinError(waitLeft() ? '' : 'Wrong PIN. Try again.');
+  }});
+  if(askBio) startBio();
+}
+function startBio(){
+  if(bioBusy || !LK.bio || !bioAvailable() || !pinCtx || !pinCtx.unlock) return;
+  bioBusy = true; Android.authenticate();
+}
+window.onBioResult = ok => { bioBusy = false; if(ok && pinCtx && pinCtx.unlock){ LK.fails = 0; LK.until = 0; saveLock(); hidePin(); render(); } };
+function verifyThen(title, fn){
+  showPin({title, len:LK.len, cancel:true, onDone: p => { if(checkPin(p)){ hidePin(); fn(); } else pinError(waitLeft() ? '' : 'Wrong PIN.'); }});
+}
+function setPinFlow(){
+  showPin({title:'Choose a PIN', hint:'4 to 6 digits, then tap OK', cancel:true, onDone: p1 => {
+    showPin({title:'Enter the same PIN again', len:p1.length, cancel:true, onDone: p2 => {
+      if(p1 !== p2){ setPinFlow(); return pinError("PINs didn't match. Choose again."); }
+      const salt = randHex();
+      LK = Object.assign({auto:60, secure:true, bio:bioAvailable()}, LK, {salt, hash:hashPin(p1, salt), len:p1.length, fails:0, until:0});
+      saveLock(); hidePin(); applySecure(); render();
+    }});
+  }});
+}
+function removeLock(){ verifyThen('Enter PIN to turn off the lock', () => { LK = {}; saveLock(); applySecure(); render(); }); }
+function setLockOpt(k, v){ LK[k] = v; saveLock(); applySecure(); render(); }
+function applySecure(){
+  try{ if(window.Android && Android.setSecure) Android.setSecure(!!(LK.hash && LK.secure)); }catch(e){}
+  document.getElementById('lockNowBtn').style.display = LK.hash ? 'inline-block' : 'none';
+}
+function lockCard(){
+  if(!LK.hash) return `<div class="card"><h3>App lock</h3>
+    <p style="margin-top:0">Ask for a PIN${bioAvailable()?' or fingerprint':''} every time the app is opened, so nobody else can see your finances.</p>
+    <button class="btn primary" onclick="setPinFlow()">Set a PIN</button></div>`;
+  const AUTO = {0:'Immediately', 60:'After 1 minute', 300:'After 5 minutes', 900:'After 15 minutes'};
+  const row = (on, k, label) => `<label style="flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--text);padding:4px 0"><input type="checkbox" ${on?'checked':''} onchange="setLockOpt('${k}',this.checked)"> ${label}</label>`;
+  return `<div class="card"><div class="row between"><h3 style="margin:0">App lock</h3><span class="status good">✓ On (${LK.len}-digit PIN)</span></div>
+    <div class="form" style="margin:12px 0"><label>Lock when I leave the app<select onchange="setLockOpt('auto',+this.value)">${Object.entries(AUTO).map(([v,l])=>`<option value="${v}" ${+v===+LK.auto?'selected':''}>${l}</option>`).join('')}</select></label></div>
+    ${bioAvailable() ? row(LK.bio,'bio','Unlock with fingerprint / face') : ''}
+    ${isAndroidApp() ? row(LK.secure,'secure','Hide my data in the recent-apps screen (also blocks screenshots)') : ''}
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="lockApp(false)">🔒 Lock now</button><button class="btn" onclick="verifyThen('Enter current PIN',setPinFlow)">Change PIN</button><button class="btn danger" onclick="removeLock()">Turn off lock</button></div>
+    <p class="small muted" style="margin-bottom:0">If you forget your PIN it can't be recovered. You'd have to erase the data on this device and restore a backup, so keep a recent backup file. The lock keeps other people out of this app. Keep your phone's own screen lock on too.</p></div>`;
+}
+function onAppHidden(){ hiddenAt = Date.now(); if(LK.hash && !LK.auto && !isLocked()) lockApp(false); }
+function onAppShown(){
+  if(!LK.hash) return;
+  if(!isLocked() && hiddenAt && Date.now() - hiddenAt >= (LK.auto||0)*1000) lockApp(true);
+  else if(isLocked()) startBio();
+}
+window.onAppHidden = onAppHidden; window.onAppShown = onAppShown;
+document.addEventListener('visibilitychange', () => { if(isAndroidApp()) return; document.hidden ? onAppHidden() : onAppShown(); });
+applySecure();
+if(LK.hash) lockApp(true);
 
 /* ---------- installable app (PWA) ---------- */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
