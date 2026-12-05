@@ -729,6 +729,9 @@ function addAccDlg(id){
     'Save', id ? delBtn('delAcc', id) : '');
 }
 
+const RELEASES_URL = 'https://github.com/vjmanit/my-money/releases/latest';
+function appVersion(){ try{ if(window.Android && Android.appVersion) return Android.appVersion(); }catch(e){} return ''; }
+function checkUpdates(){ if(isAndroidApp()) location.href = RELEASES_URL; else window.open(RELEASES_URL, '_blank', 'noopener'); }
 function settings(){
   const item = (ic, t, s, on, cls='') => `<div class="li" onclick="${on}"><div class="ic">${ic}</div><div class="main"><div class="t ${cls}">${t}</div><div class="s">${s}</div></div><span class="chev">›</span></div>`;
   return `
@@ -745,7 +748,15 @@ function settings(){
       ${item('🗑️','Erase everything','Delete all data on this device','wipe()','neg')}
     </div>
     <p class="small muted" style="margin-bottom:0">${S.loans.length} loans · ${S.bills.length} bills · ${S.txns.length} entries · ${S.accounts.length} accounts</p>
-  </div>`;
+  </div>
+  <div class="section-title">Updates</div>
+  <div class="card"><div class="list">
+    ${isAndroidApp()
+      ? item('⬆️','Check for updates',`You have version ${appVersion() || '?'}. Opens the download page in your browser.`,'checkUpdates()')
+        + `<div class="small muted" style="padding-top:8px">If a newer version is listed, download <b>MyMoney.apk</b>, open it and tap <b>Update</b>. Your data and PIN stay as they are.</div>`
+      : `<div class="li" style="cursor:default"><div class="ic">✅</div><div class="main"><div class="t">Updates are automatic</div><div class="s">This version updates itself when you open it online.</div></div></div>`
+        + item('🤖','Get the Android app (APK)','Download the latest version','checkUpdates()')}
+  </div></div>`;
 }
 
 /* ---------- actions ---------- */
