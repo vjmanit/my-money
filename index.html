@@ -14,114 +14,163 @@
 <style>
 :root{
   color-scheme: light;
-  --bg:#f6f6f4; --surface:#ffffff; --surface-2:#f1f1ef; --border:#e2e2de;
-  --text:#191919; --text-2:#666666; --accent:#257de0; --accent-ink:#ffffff;
-  --s1:#257de0; --s2:#f47230; --grid:#ececea;
+  --bg:#f3f4f6; --surface:#ffffff; --surface-2:#f1f3f6; --border:#e6e8ec; --card-border:transparent;
+  --text:#111827; --text-2:#6b7280; --accent:#2563eb; --accent-ink:#ffffff;
+  --s1:#257de0; --s2:#f47230; --grid:#eceef1;
   --good:#0a7d24; --warn:#a86400; --bad:#d03238;
+  --good-bg:#e7f6ec; --warn-bg:#fdf2df; --bad-bg:#fde8e8;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);
+  --nav-h:64px;
 }
 @media (prefers-color-scheme: dark){
   :root{
     color-scheme: dark;
-    --bg:#111111; --surface:#191919; --surface-2:#222222; --border:#2e2e2e;
-    --text:#efefef; --text-2:#9c9c9c; --accent:#338ced; --accent-ink:#ffffff;
-    --s1:#338ced; --s2:#e76624; --grid:#262626;
-    --good:#2fbf4a; --warn:#e0a020; --bad:#f06a6b;
+    --bg:#0e1014; --surface:#181b21; --surface-2:#22262e; --border:#2a2f38; --card-border:#232730;
+    --text:#eef0f3; --text-2:#9aa3af; --accent:#4f8cf7; --accent-ink:#ffffff;
+    --s1:#338ced; --s2:#e76624; --grid:#23272f;
+    --good:#34c759; --warn:#e0a020; --bad:#f06a6b;
+    --good-bg:#122a1a; --warn-bg:#2d2412; --bad-bg:#331718;
+    --shadow:none;
   }
 }
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
-.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.brand{font-weight:700;font-size:17px;margin-right:8px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:none;border:0;padding:7px 12px;border-radius:8px;color:var(--text-2);font:inherit;cursor:pointer}
-nav button.on{background:var(--surface-2);color:var(--text);font-weight:600}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);
+  padding-bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar{max-width:720px;margin:0 auto;padding:12px 16px 6px;display:flex;gap:8px;align-items:center}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;width:30px;height:30px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
 .spacer{flex:1}
-main{max-width:1100px;margin:0 auto;padding:16px}
-h2{font-size:16px;margin:0 0 10px}
-h3{font-size:14px;margin:0 0 8px}
+#month{width:auto;border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--text)}
+.iconbtn{border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;width:36px;height:36px;font-size:15px;cursor:pointer;color:var(--text);flex:none}
+main{max-width:720px;margin:0 auto;padding:4px 16px 16px}
+h2{font-size:24px;margin:8px 0 14px;letter-spacing:-.02em}
+h3{font-size:16px;margin:0 0 10px}
+.row.between > h2{margin:8px 0 14px}
+.section-title{font-size:13px;font-weight:700;color:var(--text-2);margin:22px 4px 8px}
+.back{margin:4px 0 -4px;padding:4px 0 !important}
 .grid{display:grid;gap:12px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--card-border);border-radius:18px;padding:16px;box-shadow:var(--shadow);overflow-x:auto}
 .kpi .lbl{color:var(--text-2);font-size:12px}
-.kpi .val{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .val{font-size:20px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .kpi .sub{color:var(--text-2);font-size:12px;margin-top:2px}
 .muted{color:var(--text-2)}
 .small{font-size:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .between{justify-content:space-between}
-input,select{font:inherit;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-width:0}
-label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-2)}
-label input,label select{color:var(--text);font-size:14px}
-.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
-button.btn{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
-button.btn:hover{background:var(--surface-2)}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);min-width:0;width:100%}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-2)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}
+button.btn{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap}
+button.btn:active{transform:scale(.98)}
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-button.primary:hover{filter:brightness(1.08);background:var(--accent)}
 button.danger{color:var(--bad)}
-button.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;padding:2px 4px}
+button.block{width:100%;padding:12px}
+button.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-weight:600;padding:4px 6px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left}
+th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
 th{font-size:12px;color:var(--text-2);font-weight:600}
 td.num,th.num{text-align:right}
 .pos{color:var(--good)} .neg{color:var(--bad)}
-.status{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2)}
-.status.good{color:var(--good)} .status.warn{color:var(--warn)} .status.bad{color:var(--bad)}
-.prog{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
-.prog > i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.status{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-2);white-space:nowrap}
+.status.good{color:var(--good);background:var(--good-bg)} .status.warn{color:var(--warn);background:var(--warn-bg)} .status.bad{color:var(--bad);background:var(--bad-bg)}
+.prog{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.prog > i{display:block;height:100%;background:var(--accent);border-radius:99px}
 .prog.over > i{background:var(--bad)}
-.loan{display:flex;flex-direction:column;gap:10px}
-.loan .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.loan{display:flex;flex-direction:column;gap:12px}
+.loan .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .loan .stats div b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
 .loan .stats div span{font-size:12px;color:var(--text-2)}
-.empty{text-align:center;padding:28px;color:var(--text-2)}
-.note{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text-2)}
+.empty{text-align:center;padding:22px 12px;color:var(--text-2)}
+.note{background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--text-2);margin:12px 0 0}
+/* list rows */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;color:var(--text)}
+.li:last-child{border-bottom:0}
+.li:first-child{padding-top:2px}
+.li .ic{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:19px;flex:none;font-weight:700}
+.li .main{flex:1;min-width:0}
+.li .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .s{font-size:12.5px;color:var(--text-2)}
+.li .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chev{color:var(--text-2);font-size:22px;line-height:1}
+input.limit{width:110px;text-align:right;padding:8px 10px;flex:none}
+/* home */
+.hero{background:linear-gradient(135deg,var(--accent),#1d4ed8);color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+.hero .lbl{opacity:.9;font-size:13px}
+.hero .big{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+.hero .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero .mini div{background:rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;min-width:0}
+.hero .mini span{display:block;font-size:11px;opacity:.9}
+.hero .mini b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--surface);border:1px solid var(--card-border);border-radius:16px;padding:12px;box-shadow:var(--shadow);min-width:0}
+.tile[onclick]{cursor:pointer}
+.tile span,.tiles.flat span{font-size:12px;color:var(--text-2);display:block}
+.tile b,.tiles.flat b{display:block;font-size:16px;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles.flat > div{background:var(--surface-2);border-radius:12px;padding:10px;min-width:0}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:10px;font-size:14px}
+.kv span{color:var(--text-2)} .kv b{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface-2);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;padding:8px;border-radius:10px;color:var(--text-2);cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+/* bottom tab bar + add button */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+.tabbar button{border:0;background:none;color:var(--text-2);font:inherit;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--accent)}
+.fab{position:fixed;right:max(16px,calc(50% - 344px));bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:20px;border:0;background:var(--accent);color:#fff;font-size:32px;line-height:1;box-shadow:0 8px 20px rgba(37,99,235,.4);cursor:pointer}
+.fab:active{transform:scale(.95)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:14px;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.choice .e{font-size:24px} .choice b{display:block;margin-top:6px;font-size:15px} .choice span{font-size:12px;color:var(--text-2)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom));background:var(--text);color:var(--surface);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;font-size:14px}
+#toast[hidden]{display:none}
 /* charts */
-.hbar{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:6px 10px;align-items:center}
+.hbar{display:grid;grid-template-columns:minmax(80px,140px) 1fr auto;gap:8px 10px;align-items:center}
 .hbar .track{height:14px}
 .hbar .fill{height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
 .hbar .v{font-variant-numeric:tabular-nums;font-size:12px}
-.vchart{display:flex;gap:10px;align-items:flex-end;height:170px;border-bottom:1px solid var(--border);padding:0 4px;background:repeating-linear-gradient(to top,transparent 0 41px,var(--grid) 41px 42px)}
+.vchart{display:flex;gap:10px;align-items:flex-end;height:150px;border-bottom:1px solid var(--border);padding:0 4px;background:repeating-linear-gradient(to top,transparent 0 36px,var(--grid) 36px 37px)}
 .vgroup{flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;justify-content:center;cursor:default}
 .vgroup i{display:block;width:40%;max-width:22px;border-radius:4px 4px 0 0;min-height:1px}
 .vlabels{display:flex;gap:10px;padding:4px 4px 0}
 .vlabels span{flex:1;text-align:center;font-size:11px;color:var(--text-2)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);margin-bottom:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-#tip{position:fixed;z-index:50;pointer-events:none;background:var(--text);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:12px;line-height:1.5;max-width:260px}
-dialog{border:1px solid var(--border);border-radius:14px;padding:0;background:var(--surface);color:var(--text);width:min(760px,94vw);max-height:88vh}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface)}
-.dlg-b{padding:16px;overflow:auto}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--text);color:var(--surface);padding:6px 9px;border-radius:8px;font-size:12px;line-height:1.5;max-width:260px}
+/* dialogs: bottom sheet on phones */
+dialog{border:0;border-radius:22px;padding:0;background:var(--surface);color:var(--text);width:min(560px,94vw);max-height:88vh;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;position:sticky;top:0;background:var(--surface);z-index:1}
+.dlg-h b{font-size:18px}
+.dlg-b{padding:4px 16px 20px;overflow:auto}
 tr.paid td{color:var(--text-2)}
 tr.nextrow td{background:var(--surface-2);font-weight:600}
-.card{overflow-x:auto}
 #installBtn{display:none}
-@media (max-width:700px){
-  .bar{padding:8px 10px;gap:6px}
-  nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  nav::-webkit-scrollbar{display:none}
-  nav button{white-space:nowrap;padding:8px 11px}
-  main{padding:10px}
-  .grid{gap:8px}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpi .val{font-size:18px}
-  .two{grid-template-columns:1fr}
-  .card{padding:12px}
-  th,td{padding:6px 5px}
-  .hbar{grid-template-columns:minmax(70px,110px) 1fr auto}
+#lockNowBtn{display:none}
+@media (max-width:600px){
   .pitem{flex-wrap:wrap !important}
-  input,select{font-size:16px}
-  dialog{width:100vw;max-width:100vw;max-height:94vh;margin:auto 0 0;border-radius:14px 14px 0 0}
-  .dlg-b{padding:12px}
+  dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92vh}
+  .dlg-b{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .hero .big{font-size:32px}
+  .kpi .val{font-size:18px}
+  .tile b{font-size:15px}
 }
 /* app lock */
 #lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
 #lock[hidden]{display:none}
-body.locked header, body.locked main{visibility:hidden}
+body.locked header, body.locked main, body.locked .tabbar, body.locked .fab{visibility:hidden}
 .lockbox{width:min(320px,94vw);text-align:center}
-.lockbox h2{margin:8px 0 4px;font-size:19px}
+.lockbox h2{margin:8px 0 4px;font-size:20px}
 .lockicon{font-size:34px}
 .dots{display:flex;gap:14px;justify-content:center;margin:20px 0 6px;height:16px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--text-2)}
@@ -129,38 +178,29 @@ body.locked header, body.locked main{visibility:hidden}
 #lockMsg{min-height:20px;margin-bottom:10px;font-size:13px}
 #lockMsg.err{color:var(--bad);font-weight:600}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pad button{font:inherit;font-size:24px;height:62px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pad button{font:inherit;font-size:24px;height:64px;border-radius:20px;border:0;background:var(--surface);box-shadow:var(--shadow);color:var(--text);cursor:pointer}
 .pad button:active{background:var(--surface-2)}
-.pad button.fn{font-size:15px;color:var(--text-2)}
+.pad button.fn{font-size:15px;color:var(--text-2);background:none;box-shadow:none}
 .pad button:disabled{opacity:.35}
 .lockfoot{display:flex;justify-content:center;gap:16px;margin-top:16px;min-height:24px}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-#lockNowBtn{display:none}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <span class="brand">₹ My Money</span>
-    <nav id="nav">
-      <button data-tab="dash" class="on">Dashboard</button>
-      <button data-tab="plan">My Plan</button>
-      <button data-tab="loans">Loans &amp; EMIs</button>
-      <button data-tab="bills">Bills</button>
-      <button data-tab="txns">Income &amp; Expenses</button>
-      <button data-tab="budget">Budget</button>
-      <button data-tab="goals">Goals</button>
-      <button data-tab="accounts">Accounts</button>
-      <button data-tab="settings">Settings</button>
-    </nav>
+    <span class="brand"><i>₹</i>My Money</span>
     <span class="spacer"></span>
-    <button class="btn" id="lockNowBtn" title="Lock now" onclick="lockApp(false)">🔒 Lock</button>
-    <button class="btn primary" id="installBtn">Install app</button>
-    <label style="flex-direction:row;align-items:center;gap:6px">Month <input type="month" id="month"></label>
+    <input type="month" id="month" aria-label="Month">
+    <button class="iconbtn" id="lockNowBtn" title="Lock now" onclick="lockApp(false)">🔒</button>
+    <button class="btn primary" id="installBtn">Install</button>
   </div>
 </header>
 <main id="app"></main>
+<button class="fab" id="fab" aria-label="Add" onclick="quickAdd()">+</button>
+<div class="tabbar"><nav id="nav"><button data-tab="dash"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</button><button data-tab="loans"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M4 10h16"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="M3 20h18"/></svg>Loans</button><button data-tab="txns"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg>Money</button><button data-tab="bills"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</button><button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>More</button></nav></div>
+<div id="toast" hidden></div>
 <div id="tip" hidden></div>
 <div id="lock" hidden>
   <div class="lockbox" id="lockBox">
@@ -173,7 +213,7 @@ body.locked header, body.locked main{visibility:hidden}
     <div class="lockfoot"><button class="link" id="lockCancel">Cancel</button><button class="link" id="lockForgot">Forgot PIN?</button></div>
   </div>
 </div>
-<dialog id="dlg"><div class="dlg-h"><b id="dlgTitle"></b><button class="btn" onclick="dlg.close()">Close</button></div><div class="dlg-b" id="dlgBody"></div></dialog>
+<dialog id="dlg"><div class="dlg-h"><b id="dlgTitle"></b><button class="iconbtn" aria-label="Close" onclick="dlg.close()">✕</button></div><div class="dlg-b" id="dlgBody"></div></dialog>
 
 <script>
 /* ---------- data ---------- */
@@ -278,13 +318,58 @@ function byCategory(key){
 }
 
 /* ---------- views ---------- */
+const MORE_TABS = ['more','plan','budget','goals','accounts','settings'];
 function render(){
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  document.getElementById('month').value = curMonth;
-  const v = {dash, plan, loans, bills, txns, budget, goals, accounts, settings}[tab];
-  document.getElementById('app').innerHTML = v();
+  const navTab = MORE_TABS.includes(tab) ? 'more' : tab;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === navTab));
+  const m = document.getElementById('month'); m.value = curMonth; m.style.display = ['dash','txns','budget'].includes(tab) ? '' : 'none';
+  const v = {dash, more, plan, loans, bills, txns, budget, goals, accounts, settings}[tab];
+  document.getElementById('app').innerHTML = (MORE_TABS.includes(tab) && tab !== 'more' ? `<button class="link back" onclick="go('more')">‹ More</button>` : '') + v();
   if(tab === 'txns') drawTx();
   document.getElementById('tip').hidden = true;
+}
+function go(t){ tab = t; render(); scrollTo(0, 0); }
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 1800); }
+const delBtn = (fn, id) => `<span class="spacer"></span><button type="button" class="btn danger" onclick="dlg.close();${fn}('${id}')">Delete</button>`;
+const fmtShort = d => d.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+const CAT_ICON = {'Salary':'💼','Freelance / side income':'🧑‍💻','Interest & dividends':'📈','Rent received':'🏠','Gift':'🎁','Other income':'💰','Rent':'🏠','Groceries':'🛒','Food & dining':'🍽️','Transport & fuel':'⛽','Bills & utilities':'💡','Mobile & internet':'📱','Shopping':'🛍️','Health & medical':'💊','Education':'📚','Entertainment':'🎬','Travel':'✈️','Insurance':'🛡️','Investments / SIP':'📈','Family & gifts':'👪','Credit card bill':'💳','Other':'🧾'};
+const catIcon = c => CAT_ICON[c] || '🧾';
+const ACC_ICON = {'Bank account':'🏦','Cash':'💵','Fixed deposit':'🏛️','Mutual funds / Stocks':'📈','PF / PPF / NPS':'🧓','Gold':'🪙','Other':'💼'};
+const ADD_CHOICES = [['expense','💸','Expense','Money you spent'],['income','💰','Income','Salary, other income'],['loan','🏦','Loan','Home, car, personal, EMI'],['bill','🧾','Bill','Rent, electricity, card'],['goal','🎯','Goal','Something to save for'],['account','🏧','Account','Bank, FD, investments']];
+const choiceBtns = list => `<div class="choices">${list.map(([k,e,t,s])=>`<button class="choice" onclick="dlg.close();addThing('${k}')"><div class="e">${e}</div><b>${t}</b><span>${s}</span></button>`).join('')}</div>`;
+function quickAdd(){ openDlg('What do you want to add?', choiceBtns(ADD_CHOICES)); }
+function quickAddMoney(){ openDlg('Add', choiceBtns(ADD_CHOICES.slice(0, 2))); }
+function addThing(k){
+  if(k === 'expense' || k === 'income') addTxDlg(k);
+  else if(k === 'loan') editLoan(); else if(k === 'bill') editBill(); else if(k === 'goal') editGoal(); else if(k === 'account') addAccDlg();
+}
+function addTxDlg(type){
+  const def = curMonth === monthKey(today()) ? iso(today()) : curMonth + '-01';
+  formDlg(type === 'income' ? 'Add income' : 'Add expense', `
+    <label style="grid-column:1/-1">Amount (₹)<input name="amount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="0" style="font-size:26px;font-weight:700"></label>
+    <label>Category<select name="category">${CATS[type].map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
+    <label>Date<input name="date" type="date" value="${def}" required></label>
+    <label style="grid-column:1/-1">Note<input name="note" placeholder="optional, e.g. D-Mart"></label>
+    ${type === 'expense' ? '<div class="small muted" style="grid-column:1/-1">Loan EMIs are counted automatically, so there is no need to add them here.</div>' : ''}`,
+    f => { const t = {id:uid(), type, category:f.get('category'), amount:+f.get('amount'), date:f.get('date'), note:f.get('note').trim()}; S.txns.push(t); curMonth = t.date.slice(0,7); toast('Saved ✓'); });
+  setTimeout(() => { const a = dlg.querySelector('input[name=amount]'); if(a) a.focus(); }, 60);
+}
+window.appBack = () => {
+  if(isLocked()){ if(pinCtx && pinCtx.cancel){ hidePin(); render(); return 1; } return 0; }
+  if(dlg.open){ dlg.close(); return 1; }
+  if(MORE_TABS.includes(tab) && tab !== 'more'){ go('more'); return 1; }
+  if(tab !== 'dash'){ go('dash'); return 1; }
+  return 0;
+};
+function more(){
+  const C = healthChecks(), bad = C.filter(c=>c.s==='bad').length;
+  const rows = [
+    ['plan','🩺','My Plan','Money check-up & checklist', bad ? `<span class="status bad">${bad} to fix</span>` : ''],
+    ['budget','📊','Budget','Monthly limits per category',''],
+    ['goals','🎯','Goals','Save for the things that matter', S.goals.length ? `<span class="small muted">${S.goals.length}</span>` : ''],
+    ['accounts','🏧','Accounts & net worth','Bank, FD, investments, PF',''],
+    ['settings','⚙️','Settings','App lock, backup & restore','']];
+  return `<h2>More</h2><div class="card"><div class="list">${rows.map(([k,e,t,s,b])=>`<div class="li" onclick="go('${k}')"><div class="ic">${e}</div><div class="main"><div class="t">${t}</div><div class="s">${s}</div></div>${b}<span class="chev">›</span></div>`).join('')}</div></div>`;
 }
 
 /* ---------- my plan (health check) ---------- */
@@ -349,7 +434,7 @@ function plan(){
   const ticks = MANUAL.filter((_,i)=>S.checks[i]).length;
   const done = C.filter(c=>c.s==='good').length + ticks, total = C.length + MANUAL.length;
   return `
-  <h2>Sort out my finances</h2>
+  <h2>My Plan</h2>
   <div class="card" style="margin-bottom:12px">
     <div class="kpi"><div class="lbl">Your progress</div><div class="val">${done} of ${total} sorted</div></div>
     <div class="prog" style="margin-top:8px"><i style="width:${done/total*100}%"></i></div>
@@ -366,9 +451,8 @@ function plan(){
 }
 function planCard(){
   const C = healthChecks(), bad = C.filter(c=>c.s==='bad').length, rest = C.filter(c=>c.s==='warn'||c.s==='todo').length;
-  return `<div class="card row between" style="margin-bottom:12px"><div class="row"><b>Money check-up:</b>
-    ${bad?`<span class="status bad">✕ ${bad} to fix</span>`:''}${rest?`<span class="status warn">⚠ ${rest} to look at</span>`:''}${!bad&&!rest?'<span class="status good">✓ All good</span>':''}</div>
-    <button class="btn primary" onclick="tab='plan';render()">See my plan →</button></div>`;
+  const msg = bad ? `${bad} thing${bad>1?'s':''} to fix first` : rest ? `${rest} thing${rest>1?'s':''} to look at` : 'Everything looks good';
+  return `<div class="card" style="margin-top:12px;padding:12px 16px"><div class="li" style="border:0;padding:0" onclick="go('plan')"><div class="ic" style="background:${bad?'var(--bad-bg)':rest?'var(--warn-bg)':'var(--good-bg)'}">${bad?'⚠️':rest?'📝':'✅'}</div><div class="main"><div class="t">Money check-up</div><div class="s">${msg}</div></div><span class="chev">›</span></div></div>`;
 }
 
 /* ---------- bills ---------- */
@@ -380,25 +464,22 @@ function bills(){
   const dueMonth = S.bills.filter(b=>parse(b.nextDue)<=end).reduce((s,b)=>s+ +b.amount,0);
   const overdue = S.bills.filter(b=>daysUntil(parse(b.nextDue))<0);
   return `
-  <div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Bills, subscriptions &amp; credit cards</h2><button class="btn primary" onclick="editBill()">+ Add bill</button></div>
+  <div class="row between"><h2>Bills</h2><button class="btn primary" onclick="editBill()">+ Add</button></div>
   ${S.bills.length ? `
-  <div class="grid kpis" style="margin-bottom:12px">
-    <div class="card kpi"><div class="lbl">Still to pay this month</div><div class="val">${inr(dueMonth)}</div><div class="sub">including overdue</div></div>
-    <div class="card kpi"><div class="lbl">Overdue</div><div class="val ${overdue.length?'neg':''}">${overdue.length}</div><div class="sub">${overdue.length?inr(overdue.reduce((s,b)=>s+ +b.amount,0)):'nothing overdue'}</div></div>
-    <div class="card kpi"><div class="lbl">Bills cost per month</div><div class="val">${inr(monthly)}</div><div class="sub">yearly ones spread over 12 months</div></div>
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile"><span>To pay this month</span><b>${inr(dueMonth)}</b></div>
+    <div class="tile"><span>Overdue</span><b class="${overdue.length?'neg':''}">${overdue.length}</b></div>
+    <div class="tile"><span>Cost per month</span><b>${inr(monthly)}</b></div>
   </div>
-  <div class="card"><table><tr><th>Bill</th><th>How often</th><th>Next due</th><th class="num">Amount</th><th></th></tr>
-  ${list.map(b=>{ const d = daysUntil(parse(b.nextDue));
-    const st = d<0 ? `<span class="status bad">✕ ${-d}d overdue</span>` : d<=7 ? `<span class="status warn">⚠ ${d===0?'today':'in '+d+'d'}</span>` : `<span class="small muted">in ${d}d</span>`;
-    return `<tr><td>${esc(b.name)}<div class="small muted">${esc(b.category)}${b.autopay?' · auto-pay':''}</div></td><td>${FREQ[b.freq]}</td><td>${fmtDate(parse(b.nextDue))} ${st}</td><td class="num">${inr(+b.amount)}</td>
-      <td class="num" style="white-space:nowrap"><button class="btn" onclick="payBill('${b.id}')">Mark paid</button> <button class="link" onclick="editBill('${b.id}')">Edit</button><button class="link danger" onclick="delBill('${b.id}')">Delete</button></td></tr>`; }).join('')}
-  </table></div>
-  <p class="note">Credit cards: add each card as a monthly bill and enter the statement amount when you pay. If you already log card purchases as expenses, untick "Add as expense" so they aren't counted twice.</p>`
-  : `<div class="card empty">Add rent, electricity, phone, internet, OTT subscriptions, insurance premiums, school fees, credit-card bills — anything that repeats.<br><br><button class="btn primary" onclick="editBill()">+ Add bill</button></div>`}`;
+  <div class="card"><div class="list">${list.map(b=>{ const d = daysUntil(parse(b.nextDue));
+    const st = d<0 ? `<span class="status bad">${-d} day${d===-1?'':'s'} overdue</span>` : d===0 ? '<span class="status warn">Due today</span>' : d<=7 ? `<span class="status warn">Due in ${d} day${d===1?'':'s'}</span>` : `Due ${fmtShort(parse(b.nextDue))}`;
+    return `<div class="li"><div class="ic" onclick="editBill('${b.id}')">${catIcon(b.category)}</div><div class="main" onclick="editBill('${b.id}')"><div class="t">${esc(b.name)}</div><div class="s">${inr(+b.amount)} · ${FREQ[b.freq]}${b.autopay?' · auto-pay':''}</div><div class="s" style="margin-top:4px">${st}</div></div><button class="btn" onclick="payBill('${b.id}')">Paid ✓</button></div>`; }).join('')}</div></div>
+  <p class="note">Tap a bill to edit it. For credit cards, add each card as a monthly bill. If you already add card purchases as expenses, untick "Add as expense" so they aren't counted twice.</p>`
+  : `<div class="card empty"><div style="font-size:36px">🧾</div>Add rent, electricity, phone, internet, subscriptions, insurance premiums, school fees, credit cards… anything that repeats.<br><br><button class="btn primary" onclick="editBill()">+ Add a bill</button></div>`}`;
 }
 const chk = (n, l, on) => `<label style="flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text)"><input type="checkbox" name="${n}" ${on?'checked':''}> ${l}</label>`;
-function formDlg(title, fields, onSubmit, btn='Save'){
-  openDlg(title, `<form class="form" id="gForm">${fields}</form><div class="row" style="margin-top:14px"><button class="btn primary" form="gForm">${btn}</button><button class="btn" onclick="dlg.close()">Cancel</button></div>`);
+function formDlg(title, fields, onSubmit, btn='Save', extra=''){
+  openDlg(title, `<form class="form" id="gForm">${fields}</form><div class="row" style="margin-top:18px"><button class="btn primary" form="gForm">${btn}</button><button class="btn" type="button" onclick="dlg.close()">Cancel</button>${extra}</div>`);
   document.getElementById('gForm').onsubmit = e => { e.preventDefault(); onSubmit(new FormData(e.target)); dlg.close(); save(); };
 }
 function editBill(id){
@@ -411,7 +492,7 @@ function editBill(id){
     <label>Next due date<input name="nextDue" type="date" required value="${b.nextDue}"></label>
     ${chk('autopay','Auto-pay is on',b.autopay)}${chk('logExpense','Add as expense when paid',b.logExpense)}`,
     f => { const v = {name:f.get('name').trim(), category:f.get('category'), amount:+f.get('amount'), freq:+f.get('freq'), nextDue:f.get('nextDue'), day:parse(f.get('nextDue')).getDate(), autopay:!!f.get('autopay'), logExpense:!!f.get('logExpense')};
-           if(id) Object.assign(b, v); else S.bills.push({id:uid(), ...v}); });
+           if(id) Object.assign(b, v); else S.bills.push({id:uid(), ...v}); }, 'Save', id ? delBtn('delBill', id) : '');
 }
 function advanceDue(b){ const t = addMonths(b.nextDue, +b.freq), last = new Date(t.getFullYear(), t.getMonth()+1, 0).getDate(); t.setDate(Math.min(b.day || t.getDate(), last)); return iso(t); }
 function payBill(id){
@@ -448,7 +529,7 @@ function editGoal(id){
     <label>Saved so far (₹)<input name="saved" type="number" min="0" step="any" value="${g.saved}"></label>
     <label>Target date (optional)<input name="date" type="date" value="${g.date}"></label>`,
     f => { const v = {name:f.get('name').trim(), target:+f.get('target'), saved:+f.get('saved')||0, date:f.get('date')};
-           if(id) Object.assign(g, v); else S.goals.push({id:uid(), ...v}); });
+           if(id) Object.assign(g, v); else S.goals.push({id:uid(), ...v}); }, 'Save', id ? delBtn('delGoal', id) : '');
 }
 function addToGoal(id){
   const g = S.goals.find(x=>x.id===id);
@@ -465,61 +546,53 @@ function upcomingItems(days){
   return items.sort((a,b)=>a.date-b.date);
 }
 
-function statusPill(ratio){
-  if(ratio <= 0.3) return `<span class="status good">✓ Healthy</span>`;
-  if(ratio <= 0.5) return `<span class="status warn">⚠ Stretched</span>`;
-  return `<span class="status bad">✕ Too high</span>`;
-}
-
 function dash(){
-  const t = totals(curMonth);
-  const out = t.expense + t.emi, left = t.income - out;
-  const infos = S.loans.map(L => ({L, i: loanInfo(L)}));
-  const debt = infos.reduce((s,x)=>s+x.i.outstanding,0);
+  const t = totals(curMonth), left = t.income - t.expense - t.emi;
+  const debt = S.loans.reduce((s,L)=>s+loanInfo(L).outstanding,0);
   const assets = S.accounts.reduce((s,a)=>s+ +a.balance,0);
-  const ratio = t.income ? t.emi / t.income : 0;
-  const upcoming = upcomingItems(45);
-  const cats = byCategory(curMonth);
-  const maxCat = cats.length ? cats[0][1] : 1;
-
-  // 6-month trend
+  const upcoming = upcomingItems(30);
+  const cats = byCategory(curMonth), top = cats.slice(0,5), maxCat = cats.length ? cats[0][1] : 1;
   const months = Array.from({length:6}, (_,k)=>shiftMonth(curMonth, k-5));
   const series = months.map(k => { const x = totals(k); return {k, inc:x.income, out:x.expense+x.emi, emi:x.emi, exp:x.expense}; });
   const vmax = Math.max(1, ...series.map(s=>Math.max(s.inc,s.out)));
-
   const isEmpty = !S.loans.length && !S.txns.length && !S.accounts.length && !S.bills.length;
+  if(isEmpty) return `
+  <div class="card" style="margin-top:8px">
+    <div style="font-size:40px">👋</div>
+    <h2 style="margin:6px 0 4px">Let's sort out your money</h2>
+    <p class="muted" style="margin-top:0">Start with what you pay and earn every month. Everything stays on this device.</p>
+    <div class="list">${[['loan','🏦','Add a loan','Home, car, personal, EMIs'],['bill','🧾','Add a bill','Rent, electricity, credit card'],['income','💰','Add your income','Salary and other income'],['expense','💸','Add an expense','Groceries, fuel, shopping…']].map(([k,e,tt,s])=>`<div class="li" onclick="addThing('${k}')"><div class="ic">${e}</div><div class="main"><div class="t">${tt}</div><div class="s">${s}</div></div><span class="chev">›</span></div>`).join('')}</div>
+    <button class="btn block" style="margin-top:12px" onclick="loadSample()">Just looking? Try sample data</button>
+  </div>`;
   return `
-  ${isEmpty ? `<div class="card" style="margin-bottom:12px"><div class="row between"><div><b>Welcome!</b> <span class="muted">Start by adding your loans, this month's income and expenses, and your bank balances. Everything is saved only in this browser.</span></div><div class="row"><button class="btn" onclick="loadSample()">Try with sample data</button><button class="btn primary" onclick="tab='loans';render();editLoan()">Add your first loan</button></div></div></div>`:''}
-  ${isEmpty ? '' : planCard()}
-  <h2>${monthLabel(curMonth,true)}</h2>
-  <div class="grid kpis">
-    <div class="card kpi"><div class="lbl">Income</div><div class="val">${inr(t.income)}</div><div class="sub">${txIn(curMonth).filter(x=>x.type==='income').length} entries</div></div>
-    <div class="card kpi"><div class="lbl">Expenses</div><div class="val">${inr(t.expense)}</div><div class="sub">logged spending</div></div>
-    <div class="card kpi"><div class="lbl">EMIs this month</div><div class="val">${inr(t.emi)}</div><div class="sub">${S.loans.filter(L=>emiInMonth(L,curMonth)).length} active loans</div></div>
-    <div class="card kpi"><div class="lbl">Left over</div><div class="val ${left<0?'neg':''}">${inr(left)}</div><div class="sub">income − expenses − EMIs</div></div>
-  </div>
-  <div class="grid kpis" style="margin-top:12px">
-    <div class="card kpi"><div class="lbl">Total loan outstanding</div><div class="val">${inrShort(debt)}</div><div class="sub">across ${S.loans.length} loan${S.loans.length===1?'':'s'}</div></div>
-    <div class="card kpi"><div class="lbl">Savings &amp; assets</div><div class="val">${inrShort(assets)}</div><div class="sub"><button class="link" onclick="tab='accounts';render()">update balances</button></div></div>
-    <div class="card kpi"><div class="lbl">Net worth</div><div class="val ${assets-debt<0?'neg':''}">${inrShort(assets-debt)}</div><div class="sub">assets − loans</div></div>
-    <div class="card kpi"><div class="lbl">EMI-to-income</div><div class="val">${t.income?Math.round(ratio*100)+'%':'—'}</div><div class="sub">${t.income?statusPill(ratio):'add income to see'} <span title="Lenders usually prefer total EMIs under ~40–50% of income; under 30% is comfortable.">ⓘ</span></div></div>
-  </div>
-
-  <div class="grid two" style="margin-top:12px">
-    <div class="card">
-      <h3>Coming up — EMIs &amp; bills (next 45 days)</h3>
-      ${upcoming.length ? `<table><tr><th>Payment</th><th>Due</th><th class="num">Amount</th><th></th></tr>${upcoming.map(x=>{const d=daysUntil(x.date);return `<tr><td>${esc(x.name)} <span class="small muted">${x.kind}</span></td><td>${fmtDate(x.date)} <span class="small ${d<=3?'neg':'muted'}">${d===0?'today':d<0?Math.abs(d)+'d overdue':'in '+d+'d'}</span></td><td class="num">${inr(x.amount)}</td><td class="num">${x.id?`<button class="link" onclick="payBill('${x.id}')">Pay</button>`:''}</td></tr>`}).join('')}</table>` : `<div class="empty">Nothing due. <button class="link" onclick="tab='loans';render();editLoan()">Add a loan</button> or <button class="link" onclick="tab='bills';render();editBill()">add a bill</button></div>`}
-    </div>
-    <div class="card">
-      <h3>Where your money went</h3>
-      ${cats.length ? `<div class="hbar">${cats.map(([c,v])=>`<span class="small">${esc(c)}</span><div class="track" ${tipAttr(`<b>${esc(c)}</b><br>${inr(v)} · ${Math.round(v/t.expense*100)}% of spending`)}><div class="fill" style="width:${v/maxCat*100}%"></div></div><span class="v">${inr(v)}</span>`).join('')}</div>` : `<div class="empty">No expenses logged for this month. <button class="link" onclick="tab='txns';render()">Add one</button></div>`}
+  <div class="hero">
+    <div class="lbl">Left this month · ${monthLabel(curMonth,true)}</div>
+    <div class="big">${inr(left)}</div>
+    <div class="mini">
+      <div><span>Money in</span><b>${inr(t.income)}</b></div>
+      <div><span>Spent</span><b>${inr(t.expense)}</b></div>
+      <div><span>EMIs</span><b>${inr(t.emi)}</b></div>
     </div>
   </div>
-
-  <div class="card" style="margin-top:12px">
-    <h3>Last 6 months: money in vs money out</h3>
-    <div class="legend"><span><i style="background:var(--s1)"></i>Income</span><span><i style="background:var(--s2)"></i>Expenses + EMIs</span></div>
-    <div class="vchart">${series.map(s=>`<div class="vgroup" ${tipAttr(`<b>${monthLabel(s.k,true)}</b><br>Income: ${inr(s.inc)}<br>Expenses: ${inr(s.exp)}<br>EMIs: ${inr(s.emi)}<br>Left over: ${inr(s.inc-s.out)}`)}><i style="height:${s.inc/vmax*100}%;background:var(--s1)"></i><i style="height:${s.out/vmax*100}%;background:var(--s2)"></i></div>`).join('')}</div>
+  ${planCard()}
+  <div class="section-title">Coming up</div>
+  <div class="card">${upcoming.length ? `<div class="list">${upcoming.map(x=>{ const d = daysUntil(x.date);
+    const when = d<0 ? `<span class="status bad">${-d}d overdue</span>` : d===0 ? '<span class="status warn">Today</span>' : d<=3 ? `<span class="status warn">In ${d}d</span>` : `${fmtShort(x.date)} · in ${d} days`;
+    return `<div class="li" onclick="${x.id ? `payBill('${x.id}')` : `go('loans')`}"><div class="ic">${x.kind==='EMI'?'🏦':'🧾'}</div><div class="main"><div class="t">${esc(x.name)}</div><div class="s">${x.kind} · ${when}</div></div><div class="amt">${inr(x.amount)}${x.id?'<div class="s" style="color:var(--accent);font-weight:600">Pay ›</div>':''}</div></div>`; }).join('')}</div>`
+    : `<div class="empty">Nothing due in the next 30 days 🎉</div>`}</div>
+  <div class="section-title">Where your money went</div>
+  <div class="card">${top.length ? `<div class="hbar">${top.map(([c,v])=>`<span class="small">${catIcon(c)} ${esc(c)}</span><div class="track" ${tipAttr(`<b>${esc(c)}</b><br>${inr(v)} · ${Math.round(v/t.expense*100)}% of spending`)}><div class="fill" style="width:${v/maxCat*100}%"></div></div><span class="v">${inr(v)}</span>`).join('')}</div>${cats.length>5?`<button class="link" style="margin-top:8px;padding-left:0" onclick="go('txns')">See all ›</button>`:''}`
+    : `<div class="empty">No spending added for ${monthLabel(curMonth,true)}.<br><button class="link" onclick="addTxDlg('expense')">+ Add an expense</button></div>`}</div>
+  <div class="section-title">Big picture</div>
+  <div class="tiles">
+    <div class="tile" onclick="go('loans')"><span>Loans left</span><b>${inrShort(debt)}</b></div>
+    <div class="tile" onclick="go('accounts')"><span>Savings</span><b>${inrShort(assets)}</b></div>
+    <div class="tile" onclick="go('accounts')"><span>Net worth</span><b class="${assets-debt<0?'neg':''}">${inrShort(assets-debt)}</b></div>
+  </div>
+  <div class="section-title">Last 6 months</div>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--s1)"></i>Money in</span><span><i style="background:var(--s2)"></i>Spent + EMIs</span></div>
+    <div class="vchart">${series.map(s=>`<div class="vgroup" ${tipAttr(`<b>${monthLabel(s.k,true)}</b><br>Money in: ${inr(s.inc)}<br>Spent: ${inr(s.exp)}<br>EMIs: ${inr(s.emi)}<br>Left: ${inr(s.inc-s.out)}`)}><i style="height:${s.inc/vmax*100}%;background:var(--s1)"></i><i style="height:${s.out/vmax*100}%;background:var(--s2)"></i></div>`).join('')}</div>
     <div class="vlabels">${series.map(s=>`<span>${monthLabel(s.k)}</span>`).join('')}</div>
   </div>`;
 }
@@ -529,157 +602,150 @@ function loans(){
   const tot = infos.reduce((a,x)=>({emi:a.emi+(x.i.done?0:x.i.emi), out:a.out+x.i.outstanding, intLeft:a.intLeft+x.i.interestLeft}), {emi:0,out:0,intLeft:0});
   const order = infos.filter(x=>!x.i.done).sort((a,b)=>b.L.rate-a.L.rate);
   return `
-  <div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Loans &amp; EMIs</h2><button class="btn primary" onclick="editLoan()">+ Add loan</button></div>
+  <div class="row between"><h2>Loans</h2><button class="btn primary" onclick="editLoan()">+ Add</button></div>
   ${infos.length ? `
-  <div class="grid kpis" style="margin-bottom:12px">
-    <div class="card kpi"><div class="lbl">Total monthly EMI</div><div class="val">${inr(tot.emi)}</div></div>
-    <div class="card kpi"><div class="lbl">Total outstanding</div><div class="val">${inrShort(tot.out)}</div></div>
-    <div class="card kpi"><div class="lbl">Interest still to pay</div><div class="val">${inrShort(tot.intLeft)}</div><div class="sub">if you pay only regular EMIs</div></div>
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile"><span>EMIs / month</span><b>${inr(tot.emi)}</b></div>
+    <div class="tile"><span>Still owe</span><b>${inrShort(tot.out)}</b></div>
+    <div class="tile"><span>Interest left</span><b>${inrShort(tot.intLeft)}</b></div>
   </div>
-  <div class="grid two">${infos.map(({L,i})=>loanCard(L,i)).join('')}</div>
-  ${order.length > 1 ? `<div class="card" style="margin-top:12px"><h3>Got extra money? Prepay in this order</h3>
-    <p class="muted small" style="margin-top:0">The "avalanche" method: putting extra money on the highest-interest loan saves the most interest. (Home/education loans can have tax benefits, which may lower their effective rate — factor that in.)</p>
-    <table><tr><th>#</th><th>Loan</th><th class="num">Rate</th><th class="num">Outstanding</th></tr>${order.map((x,k)=>`<tr><td>${k+1}</td><td>${esc(x.L.name)}</td><td class="num">${(+x.L.rate).toFixed(2)}%</td><td class="num">${inr(x.i.outstanding)}</td></tr>`).join('')}</table></div>`:''}
-  ` : `<div class="card empty">No loans yet. Add your home loan, car loan, personal loan, credit-card EMIs, no-cost EMIs — anything you pay monthly.<br><br><button class="btn primary" onclick="editLoan()">+ Add loan</button></div>`}`;
+  <div class="grid">${infos.map(({L,i})=>loanCard(L,i)).join('')}</div>
+  ${order.length > 1 ? `<div class="section-title">Extra money? Prepay in this order</div>
+  <div class="card"><div class="list">${order.map((x,k)=>`<div class="li" onclick="showPrepay('${x.L.id}')"><div class="ic">${k+1}</div><div class="main"><div class="t">${esc(x.L.name)}</div><div class="s">${(+x.L.rate).toFixed(2)}% interest · ${inr(x.i.outstanding)} left</div></div><span class="chev">›</span></div>`).join('')}</div>
+  <p class="small muted" style="margin-bottom:0">Paying the highest-interest loan first saves the most money. Home and education loans may have tax benefits that lower their real cost.</p></div>`:''}
+  ` : `<div class="card empty"><div style="font-size:36px">🏦</div>No loans yet. Add your home loan, car loan, personal loan, credit-card EMIs, no-cost EMIs… anything you pay every month.<br><br><button class="btn primary" onclick="editLoan()">+ Add a loan</button></div>`}`;
 }
 
 function loanCard(L, i){
   const pct = i.totalMonths ? i.paid/i.totalMonths*100 : 0;
-  const d = i.next ? daysUntil(i.next) : null;
-  return `<div class="card loan">
-    <div class="row between"><div><b style="font-size:15px">${esc(L.name)}</b><div class="small muted">${esc(L.type)}${L.lender?' · '+esc(L.lender):''} · ${(+L.rate).toFixed(2)}% p.a.</div></div>
-      ${i.done ? `<span class="status good">✓ Closed</span>` : `<div style="text-align:right"><b style="font-size:18px">${inr(i.emi)}</b><div class="small muted">per month</div></div>`}</div>
-    <div><div class="row between small muted" style="margin-bottom:4px"><span>${i.paid} of ${i.totalMonths} EMIs paid</span><span>${Math.round(pct)}%</span></div><div class="prog"><i style="width:${pct}%"></i></div></div>
-    <div class="stats">
-      <div><span>Outstanding</span><b>${inr(i.outstanding)}</b></div>
-      <div><span>Next EMI</span><b>${i.next ? fmtDate(i.next) : '—'}</b>${d!=null?`<span>${d===0?'today':'in '+d+' days'}</span>`:''}</div>
-      <div><span>Last EMI</span><b>${fmtDate(i.end)}</b><span>${i.remaining} months left</span></div>
-      <div><span>Interest paid</span><b>${inr(i.interestPaid)}</b></div>
-      <div><span>Interest remaining</span><b>${inr(i.interestLeft)}</b></div>
-      <div><span>Loan amount</span><b>${inr(+L.principal)}</b></div>
+  return `<div class="card">
+    <div class="row between" style="flex-wrap:nowrap;align-items:flex-start">
+      <div style="min-width:0"><div style="font-weight:700;font-size:16px">${esc(L.name)}</div><div class="small muted">${esc(L.type)}${L.lender?' · '+esc(L.lender):''} · ${(+L.rate).toFixed(2)}%</div></div>
+      ${i.done ? `<span class="status good">✓ Closed</span>` : `<div style="text-align:right;white-space:nowrap"><div style="font-weight:800;font-size:18px">${inr(i.emi)}</div><div class="small muted">per month</div></div>`}
     </div>
-    <div class="row">
+    <div class="row between small muted" style="margin:14px 0 6px"><span>${i.paid} of ${i.totalMonths} EMIs paid</span><span>${Math.round(pct)}%</span></div>
+    <div class="prog"><i style="width:${pct}%"></i></div>
+    <div class="tiles flat" style="margin-top:12px">
+      <div><span>Still owe</span><b>${inrShort(i.outstanding)}</b></div>
+      <div><span>Next EMI</span><b>${i.next ? fmtShort(i.next) : '—'}</b></div>
+      <div><span>Last EMI</span><b>${i.end.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</b></div>
+    </div>
+    <details class="more"><summary>More details</summary>
+      <div class="kv"><span>Loan amount</span><b>${inr(+L.principal)}</b><span>Interest paid so far</span><b>${inr(i.interestPaid)}</b><span>Interest still to pay</span><b>${inr(i.interestLeft)}</b><span>Months left</span><b>${i.remaining}</b></div>
+    </details>
+    <div class="row" style="margin-top:12px">
       <button class="btn" onclick="showSchedule('${L.id}')">EMI schedule</button>
-      ${i.done?'':`<button class="btn" onclick="showPrepay('${L.id}')">Prepayment calculator</button>`}
+      ${i.done ? '' : `<button class="btn" onclick="showPrepay('${L.id}')">Prepay calculator</button>`}
       <span class="spacer"></span>
       <button class="link" onclick="editLoan('${L.id}')">Edit</button>
-      <button class="link danger" onclick="delLoan('${L.id}')">Delete</button>
     </div>
   </div>`;
 }
 
 function txns(){
-  const list = txIn(curMonth).sort((a,b)=>b.date.localeCompare(a.date));
-  const t = totals(curMonth);
-  const def = curMonth === monthKey(today()) ? iso(today()) : curMonth + '-01';
+  const t = totals(curMonth), left = t.income - t.expense - t.emi;
   return `
-  <h2>Income &amp; Expenses — ${monthLabel(curMonth,true)}</h2>
-  <div class="card" style="margin-bottom:12px">
-    <form class="form" onsubmit="addTx(event)">
-      <label>Type<select name="type" onchange="fillCats(this)"><option value="expense">Expense</option><option value="income">Income</option></select></label>
-      <label>Category<select name="category" id="catSel">${CATS.expense.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
-      <label>Amount (₹)<input name="amount" type="number" min="0" step="0.01" required placeholder="0"></label>
-      <label>Date<input name="date" type="date" value="${def}" required></label>
-      <label>Note<input name="note" placeholder="optional"></label>
-      <button class="btn primary">Add</button>
-    </form>
-    <div class="note" style="margin-top:10px">Tip: don't log loan EMIs here — they're counted automatically from the Loans tab.</div>
-  </div>
-  <div class="grid kpis" style="margin-bottom:12px">
-    <div class="card kpi"><div class="lbl">Income</div><div class="val pos">${inr(t.income)}</div></div>
-    <div class="card kpi"><div class="lbl">Expenses</div><div class="val">${inr(t.expense)}</div></div>
-    <div class="card kpi"><div class="lbl">EMIs (auto)</div><div class="val">${inr(t.emi)}</div></div>
-    <div class="card kpi"><div class="lbl">Left over</div><div class="val ${t.income-t.expense-t.emi<0?'neg':''}">${inr(t.income-t.expense-t.emi)}</div></div>
+  <div class="row between"><h2>Money</h2><button class="btn primary" onclick="quickAddMoney()">+ Add</button></div>
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile"><span>Money in</span><b class="pos">${inr(t.income)}</b></div>
+    <div class="tile"><span>Spent</span><b>${inr(t.expense)}</b></div>
+    <div class="tile"><span>Left after EMIs</span><b class="${left<0?'neg':''}">${inr(left)}</b></div>
   </div>
   <div class="card">
-    <div class="row" style="margin-bottom:10px">
-      <input placeholder="Search notes or categories…" value="${esc(txQ.q)}" oninput="txQ.q=this.value;drawTx()" style="flex:1;min-width:170px">
-      <select onchange="txQ.type=this.value;drawTx()"><option value="">All types</option><option value="income" ${txQ.type==='income'?'selected':''}>Income</option><option value="expense" ${txQ.type==='expense'?'selected':''}>Expenses</option></select>
-      <select onchange="txQ.cat=this.value;drawTx()"><option value="">All categories</option>${[...CATS.income,...CATS.expense].map(c=>`<option ${txQ.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-      <label style="flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text)"><input type="checkbox" ${txQ.all?'checked':''} onchange="txQ.all=this.checked;drawTx()"> All months</label>
+    <div class="seg" id="seg">${[['','All'],['expense','Spent'],['income','Money in']].map(([v,l])=>`<button class="${txQ.type===v?'on':''}" onclick="txQ.type='${v}';document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b===this));drawTx()">${l}</button>`).join('')}</div>
+    <div class="row" style="margin:10px 0;flex-wrap:nowrap">
+      <input type="search" placeholder="🔍 Search" value="${esc(txQ.q)}" oninput="txQ.q=this.value;drawTx()">
+      <select style="width:auto" onchange="txQ.sort=this.value;drawTx()">${[['new','Newest'],['old','Oldest'],['high','Highest'],['low','Lowest']].map(([v,l])=>`<option value="${v}" ${txQ.sort===v?'selected':''}>${l}</option>`).join('')}</select>
     </div>
+    <label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:8px"><input type="checkbox" ${txQ.all?'checked':''} onchange="txQ.all=this.checked;drawTx()"> Show all months</label>
     <div id="txTable"></div>
-  </div>`;
+  </div>
+  <p class="note">Your EMIs (${inr(t.emi)} this month) are counted automatically from Loans.</p>`;
 }
-let txSort = {key:'date', dir:-1}, txQ = {q:'', type:'', cat:'', all:false};
+let txQ = {q:'', type:'', all:false, sort:'new'};
 function drawTx(){
   const el = document.getElementById('txTable'); if(!el) return;
   const q = txQ.q.trim().toLowerCase();
-  const list = (txQ.all ? S.txns : txIn(curMonth)).filter(t => (!txQ.type || t.type===txQ.type) && (!txQ.cat || t.category===txQ.cat) && (!q || (t.note+' '+t.category).toLowerCase().includes(q)));
-  const k = txSort.key;
-  list.sort((a,b) => (k==='amount' ? (+a.amount)-(+b.amount) : String(a[k]).localeCompare(String(b[k]))) * txSort.dir || b.date.localeCompare(a.date));
-  const inc = list.filter(t=>t.type==='income').reduce((s,t)=>s+ +t.amount,0), exp = list.filter(t=>t.type==='expense').reduce((s,t)=>s+ +t.amount,0);
-  const th = (key, label, num) => `<th class="${num?'num':''}"><button class="link" style="color:inherit;font-weight:600;padding:0" onclick="sortTx('${key}')">${label}${txSort.key===key?(txSort.dir>0?' ▲':' ▼'):' ↕'}</button></th>`;
-  el.innerHTML = list.length ? `<div class="small muted" style="margin-bottom:6px">${list.length} entries · in ${inr(inc)} · out ${inr(exp)} · click a column heading to sort</div>
-    <table><tr>${th('date','Date')}${th('category','Category')}${th('note','Note')}${th('amount','Amount',1)}<th></th></tr>
-    ${list.map(x=>`<tr><td>${fmtDate(parse(x.date))}</td><td>${esc(x.category)}</td><td class="muted">${esc(x.note)}</td><td class="num ${x.type==='income'?'pos':''}">${x.type==='income'?'+':'−'}${inr(+x.amount)}</td><td class="num" style="white-space:nowrap"><button class="link" onclick="editTx('${x.id}')">Edit</button><button class="link danger" onclick="delTx('${x.id}')">Delete</button></td></tr>`).join('')}</table>`
-    : `<div class="empty">No matching entries${txQ.all?'':' for '+monthLabel(curMonth,true)}.</div>`;
+  const list = (txQ.all ? S.txns : txIn(curMonth)).filter(t => (!txQ.type || t.type===txQ.type) && (!q || (t.note+' '+t.category).toLowerCase().includes(q)));
+  const cmp = {new:(a,b)=>b.date.localeCompare(a.date), old:(a,b)=>a.date.localeCompare(b.date), high:(a,b)=>b.amount-a.amount, low:(a,b)=>a.amount-b.amount}[txQ.sort];
+  list.sort(cmp);
+  el.innerHTML = list.length ? `<div class="list">${list.map(x=>`<div class="li" onclick="editTx('${x.id}')"><div class="ic">${catIcon(x.category)}</div><div class="main"><div class="t">${esc(x.note || x.category)}</div><div class="s">${x.note ? esc(x.category)+' · ' : ''}${fmtShort(parse(x.date))}${txQ.all ? ' '+parse(x.date).getFullYear() : ''}</div></div><div class="amt ${x.type==='income'?'pos':''}">${x.type==='income'?'+':'−'}${inr(+x.amount)}</div></div>`).join('')}</div>
+    <div class="small muted" style="margin-top:8px">${list.length} entr${list.length===1?'y':'ies'} · tap one to edit or delete</div>`
+    : `<div class="empty">Nothing here yet.<br><button class="link" onclick="quickAddMoney()">+ Add income or expense</button></div>`;
 }
-function sortTx(k){ txSort = {key:k, dir: txSort.key===k ? -txSort.dir : (k==='date'||k==='amount' ? -1 : 1)}; drawTx(); }
 function editTx(id){
   const t = S.txns.find(x=>x.id===id);
   const opts = type => CATS[type].map(c=>`<option ${c===t.category?'selected':''}>${esc(c)}</option>`).join('');
   formDlg('Edit entry', `
+    <label style="grid-column:1/-1">Amount (₹)<input name="amount" type="number" inputmode="decimal" min="0" step="0.01" required value="${t.amount}" style="font-size:26px;font-weight:700"></label>
     <label>Type<select name="type"><option value="expense" ${t.type==='expense'?'selected':''}>Expense</option><option value="income" ${t.type==='income'?'selected':''}>Income</option></select></label>
     <label>Category<select name="category"><optgroup label="Expense">${opts('expense')}</optgroup><optgroup label="Income">${opts('income')}</optgroup></select></label>
-    <label>Amount (₹)<input name="amount" type="number" min="0" step="0.01" required value="${t.amount}"></label>
     <label>Date<input name="date" type="date" required value="${t.date}"></label>
     <label>Note<input name="note" value="${esc(t.note)}"></label>`,
-    f => Object.assign(t, {type:f.get('type'), category:f.get('category'), amount:+f.get('amount'), date:f.get('date'), note:f.get('note').trim()}));
+    f => Object.assign(t, {type:f.get('type'), category:f.get('category'), amount:+f.get('amount'), date:f.get('date'), note:f.get('note').trim()}), 'Save', delBtn('delTx', id));
 }
 
 function budget(){
   const spent = Object.fromEntries(byCategory(curMonth));
-  const cats = CATS.expense;
+  const used = c => (+S.budgets[c]||0) + (spent[c]||0) > 0;
+  const cats = CATS.expense.filter(used).concat(CATS.expense.filter(c => !used(c)));
   const totB = cats.reduce((s,c)=>s+(+S.budgets[c]||0),0);
   const totS = cats.reduce((s,c)=>s+(spent[c]||0),0);
   const t = totals(curMonth);
   return `
-  <h2>Monthly budget — ${monthLabel(curMonth,true)}</h2>
-  <p class="muted" style="margin-top:0">Set a monthly limit for each category. Limits apply to every month; spending is for the month selected above.</p>
-  <div class="grid kpis" style="margin-bottom:12px">
-    <div class="card kpi"><div class="lbl">Total budget</div><div class="val">${inr(totB)}</div></div>
-    <div class="card kpi"><div class="lbl">Spent</div><div class="val">${inr(totS)}</div><div class="sub">${totB?Math.round(totS/totB*100)+'% of budget':''}</div></div>
-    <div class="card kpi"><div class="lbl">Budget + EMIs vs income</div><div class="val">${inr(totB + t.emi)}</div><div class="sub">${t.income? (totB+t.emi>t.income?`<span class="status bad">✕ ${inr(totB+t.emi-t.income)} more than income</span>`:`<span class="status good">✓ ${inr(t.income-totB-t.emi)} left to save</span>`):'add income to compare'}</div></div>
+  <h2>Budget</h2>
+  <div class="card" style="margin-bottom:12px">
+    <div class="row between" style="align-items:flex-start"><div><div class="small muted">Spent in ${monthLabel(curMonth,true)}</div><div style="font-size:26px;font-weight:800">${inr(totS)} <span class="small muted" style="font-weight:500">of ${inr(totB)}</span></div></div>
+      ${totB ? (totS>totB ? '<span class="status bad">✕ Over budget</span>' : '<span class="status good">✓ On track</span>') : ''}</div>
+    ${totB ? `<div class="prog ${totS>totB?'over':''}" style="margin-top:10px"><i style="width:${Math.min(100,totS/totB*100)}%"></i></div>` : ''}
+    <div class="small muted" style="margin-top:10px">${t.income ? (totB+t.emi>t.income ? `Budget + EMIs is <b class="neg">${inr(totB+t.emi-t.income)}</b> more than your income.` : `After your budget and EMIs, <b class="pos">${inr(t.income-totB-t.emi)}</b> is left to save.`) : 'Add your income to see how much is left to save.'}</div>
   </div>
-  <div class="card"><table><tr><th>Category</th><th class="num" style="width:150px">Monthly limit</th><th class="num">Spent</th><th style="width:35%">Progress</th><th class="num">Remaining</th></tr>
-  ${cats.map(c=>{const b=+S.budgets[c]||0, s=spent[c]||0, over=b&&s>b;return `<tr><td>${esc(c)}</td><td class="num"><input type="number" min="0" style="width:120px;text-align:right" value="${b||''}" placeholder="—" onchange="setBudget(${esc(JSON.stringify(c))},this.value)"></td><td class="num">${inr(s)}</td><td>${b?`<div class="prog ${over?'over':''}"><i style="width:${Math.min(100,s/b*100)}%"></i></div>`:'<span class="small muted">no limit</span>'}</td><td class="num">${b?(over?`<span class="status bad">✕ over by ${inr(s-b)}</span>`:inr(b-s)):''}</td></tr>`}).join('')}
-  </table></div>`;
+  <div class="card"><div class="small muted" style="margin-bottom:8px">Type a monthly limit next to each category. Limits repeat every month.</div><div class="list">
+  ${cats.map(c=>{ const b = +S.budgets[c]||0, s = spent[c]||0, over = b && s>b;
+    return `<div class="li" style="cursor:default;flex-wrap:wrap"><div class="ic">${catIcon(c)}</div><div class="main"><div class="t">${esc(c)}</div><div class="s">${inr(s)} spent${b ? (over ? ` · <span class="neg">over by ${inr(s-b)}</span>` : ` · ${inr(b-s)} left`) : ''}</div></div><input class="limit" type="number" inputmode="numeric" min="0" value="${b||''}" placeholder="Limit ₹" onchange="setBudget(${esc(JSON.stringify(c))},this.value)">${b ? `<div class="prog ${over?'over':''}" style="flex-basis:calc(100% - 52px);margin-left:52px"><i style="width:${Math.min(100,s/b*100)}%"></i></div>` : ''}</div>`; }).join('')}
+  </div></div>`;
 }
 
 function accounts(){
   const tot = S.accounts.reduce((s,a)=>s+ +a.balance,0);
   const debt = S.loans.reduce((s,L)=>s+loanInfo(L).outstanding,0);
   return `
-  <h2>Accounts &amp; savings</h2>
-  <p class="muted" style="margin-top:0">Add your bank balances, FDs, investments, etc. Update them now and then to track your net worth.</p>
-  <div class="card" style="margin-bottom:12px"><form class="form" onsubmit="addAcc(event)">
-    <label>Name<input name="name" required placeholder="e.g. HDFC savings"></label>
-    <label>Type<select name="type">${ACC_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label>
-    <label>Current balance (₹)<input name="balance" type="number" step="0.01" required></label>
-    <button class="btn primary">Add</button></form></div>
-  <div class="grid kpis" style="margin-bottom:12px">
-    <div class="card kpi"><div class="lbl">Total assets</div><div class="val">${inrShort(tot)}</div></div>
-    <div class="card kpi"><div class="lbl">Total loans</div><div class="val">${inrShort(debt)}</div></div>
-    <div class="card kpi"><div class="lbl">Net worth</div><div class="val ${tot-debt<0?'neg':''}">${inrShort(tot-debt)}</div></div>
+  <div class="row between"><h2>Accounts</h2><button class="btn primary" onclick="addAccDlg()">+ Add</button></div>
+  <div class="tiles" style="margin-bottom:12px">
+    <div class="tile"><span>You have</span><b>${inrShort(tot)}</b></div>
+    <div class="tile"><span>You owe</span><b>${inrShort(debt)}</b></div>
+    <div class="tile"><span>Net worth</span><b class="${tot-debt<0?'neg':''}">${inrShort(tot-debt)}</b></div>
   </div>
-  <div class="card">${S.accounts.length?`<table><tr><th>Name</th><th>Type</th><th class="num">Balance</th><th></th></tr>${S.accounts.map(a=>`<tr><td>${esc(a.name)}</td><td class="muted">${esc(a.type)}</td><td class="num"><input type="number" step="0.01" style="width:150px;text-align:right" value="${+a.balance}" onchange="setAcc('${a.id}',this.value)"></td><td class="num"><button class="link danger" onclick="delAcc('${a.id}')">Delete</button></td></tr>`).join('')}</table>`:`<div class="empty">No accounts added yet.</div>`}</div>`;
+  <div class="card">${S.accounts.length ? `<div class="small muted" style="margin-bottom:8px">Type a new balance to update it.</div><div class="list">${S.accounts.map(a=>`<div class="li" style="cursor:default"><div class="ic">${ACC_ICON[a.type]||'🏦'}</div><div class="main"><div class="t">${esc(a.name)}</div><div class="s">${esc(a.type)} · <button class="link" style="padding:0;font-size:12.5px" onclick="addAccDlg('${a.id}')">Edit</button></div></div><input class="limit" type="number" inputmode="decimal" step="0.01" value="${+a.balance}" onchange="setAcc('${a.id}',this.value)"></div>`).join('')}</div>`
+    : `<div class="empty"><div style="font-size:36px">🏧</div>Add your bank accounts, FDs, mutual funds, PF… to see your savings and net worth.<br><br><button class="btn primary" onclick="addAccDlg()">+ Add an account</button></div>`}</div>`;
+}
+function addAccDlg(id){
+  const a = S.accounts.find(x=>x.id===id) || {name:'', type:'Bank account', balance:''};
+  formDlg(id ? 'Edit account' : 'Add an account', `
+    <label style="grid-column:1/-1">Name<input name="name" required value="${esc(a.name)}" placeholder="e.g. SBI savings"></label>
+    <label>Type<select name="type">${ACC_TYPES.map(t=>`<option ${t===a.type?'selected':''}>${t}</option>`).join('')}</select></label>
+    <label>Balance (₹)<input name="balance" type="number" inputmode="decimal" step="0.01" required value="${a.balance}"></label>`,
+    f => { const v = {name:f.get('name').trim(), type:f.get('type'), balance:+f.get('balance')}; if(id) Object.assign(a, v); else S.accounts.push({id:uid(), ...v}); },
+    'Save', id ? delBtn('delAcc', id) : '');
 }
 
 function settings(){
+  const item = (ic, t, s, on, cls='') => `<div class="li" onclick="${on}"><div class="ic">${ic}</div><div class="main"><div class="t ${cls}">${t}</div><div class="s">${s}</div></div><span class="chev">›</span></div>`;
   return `
   <h2>Settings</h2>
   ${lockCard()}
-  <h2 style="margin-top:18px">Backup &amp; data</h2>
-  <div class="card"><p style="margin-top:0">Your data lives only on this device, inside this app/browser (nothing is uploaded anywhere). Clearing browser data will erase it, so download a backup now and then.</p>
-  <div class="row">
-    <button class="btn primary" onclick="exportJSON()">Download backup (.json)</button>
-    <label class="btn" style="flex-direction:row;color:var(--text);font-size:14px;cursor:pointer">Restore from backup<input type="file" accept=".json" hidden onchange="importJSON(this)"></label>
-    <button class="btn" onclick="exportCSV()">Export transactions (.csv)</button>
-    <button class="btn" onclick="loadSample()">Load sample data</button>
-    <button class="btn danger" onclick="wipe()">Erase everything</button>
-  </div>
-  <p class="small muted">${S.loans.length} loans · ${S.txns.length} transactions · ${S.accounts.length} accounts</p></div>`;
+  <div class="section-title">Backup &amp; data</div>
+  <div class="card">
+    <p style="margin-top:0" class="muted">Your data is stored only on this device. Download a backup now and then and keep it somewhere safe.</p>
+    <div class="list">
+      ${item('💾','Download backup','Save everything to a file','exportJSON()')}
+      <label class="li" style="flex-direction:row;gap:12px;font-size:inherit"><div class="ic">📂</div><div class="main"><div class="t">Restore from backup</div><div class="s">Load a backup file</div></div><span class="chev">›</span><input type="file" accept=".json,application/json" hidden onchange="importJSON(this)"></label>
+      ${item('📄','Export entries (CSV)','Open in Excel or Google Sheets','exportCSV()')}
+      ${item('🧪','Load sample data','Replaces your data, for trying things out','loadSample()')}
+      ${item('🗑️','Erase everything','Delete all data on this device','wipe()','neg')}
+    </div>
+    <p class="small muted" style="margin-bottom:0">${S.loans.length} loans · ${S.bills.length} bills · ${S.txns.length} entries · ${S.accounts.length} accounts</p>
+  </div>`;
 }
 
 /* ---------- actions ---------- */
@@ -703,7 +769,7 @@ function editLoan(id){
   </form>
   <div class="note" style="margin:12px 0" id="emiPreview"></div>
   <div class="small muted" style="margin-bottom:12px">If your bank's EMI differs slightly from the calculated one, type the exact EMI from your statement. "EMIs already paid" is only needed if you paused, prepaid, or the count by date is wrong.</div>
-  <div class="row"><button class="btn primary" form="loanForm">Save loan</button><button class="btn" onclick="dlg.close()">Cancel</button></div>`);
+  <div class="row"><button class="btn primary" form="loanForm">Save loan</button><button class="btn" onclick="dlg.close()">Cancel</button>${id ? delBtn('delLoan', id) : ''}</div>`);
   previewEmi();
 }
 function loanFromForm(){
@@ -781,7 +847,7 @@ function addTx(e){
   const sel = document.querySelector('select[name=type]'); sel.value = t.type; fillCats(sel); document.getElementById('catSel').value = t.category;
   document.querySelector('input[name=amount]').focus();
 }
-function delTx(id){ S.txns = S.txns.filter(x=>x.id!==id); save(); }
+function delTx(id){ if(confirm('Delete this entry?')){ S.txns = S.txns.filter(x=>x.id!==id); save(); } }
 function setBudget(c, v){ if(+v>0) S.budgets[c] = +v; else delete S.budgets[c]; save(); }
 function addAcc(e){ e.preventDefault(); const f = new FormData(e.target); S.accounts.push({id:uid(), name:f.get('name').trim(), type:f.get('type'), balance:+f.get('balance')}); save(); }
 function setAcc(id, v){ S.accounts.find(a=>a.id===id).balance = +v || 0; save(); }
@@ -832,7 +898,7 @@ function loadSample(){
 }
 
 /* ---------- wiring ---------- */
-document.getElementById('nav').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ tab = b.dataset.tab; render(); } });
+document.getElementById('nav').addEventListener('click', e => { const b = e.target.closest('button'); if(b) go(b.dataset.tab); });
 document.getElementById('month').addEventListener('change', e => { if(e.target.value){ curMonth = e.target.value; render(); } });
 const tip = document.getElementById('tip');
 document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if(!t){ tip.hidden = true; return; } tip.innerHTML = t.dataset.tip; tip.hidden = false; });
